@@ -39,7 +39,9 @@ A WasmCloud AI application that transcribes audio files using a ggml-tiny.bin mo
 - testdata/output.wav
 
 
-
-
+# Check the local deployment guilde 
+- deployment/readme.md
+- deployment/deployment.yaml
+-  [Deploy a Wasm Workload to Kubernetes](https://wasmcloud.com/docs/quickstart/deploy-a-webassembly-workload/)
 
 ![Built with](https://cdn.prod.website-files.com/68e941b736876afc9468db2b/68e941b736876afc9468dcda_Wasmcloud.Logo-Hrztl_Color.png)
