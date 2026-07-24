@@ -16,42 +16,54 @@ use candle::{Device, Result, Tensor};
 use candle_core as candle;
 use candle_transformers::generation::{LogitsProcessor, Sampling};
 use candle_transformers::models::quantized_qwen3::ModelWeights as Qwen3;
-use tracing::{info};
+use tracing::info;
+
+const MODEL_RELATIVE_PATH: &str = "Qwen3-0.6B-Q4_K_M/Qwen3-0.6B-Q4_K_M.gguf";
+const TOKENIZER_RELATIVE_PATH: &str = "Qwen3-0.6B-Q4_K_M/tokenizer.json";
+
+fn resolve_data_path(relative_path: &str) -> std::path::PathBuf {
+    let workspace_root = std::env::var("CARGO_MANIFEST_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from(".")));
+
+    let candidates = [
+        workspace_root.join("../testdata").join(relative_path),
+        workspace_root.join("data").join(relative_path),
+        workspace_root.join(relative_path),
+    ];
+
+    candidates
+        .into_iter()
+        .find(|path| path.exists())
+        .unwrap_or_else(|| workspace_root.join("../testdata").join(relative_path))
+}
 
 struct Component;
 
 impl Guest for Component {
     async fn summarize(transcription: String) -> StreamReader<u8> {
-
-        tracing_subscriber::fmt()
+        let _ = tracing_subscriber::fmt()
             .with_env_filter("info")
-            .with_writer(std::io::stderr) // or stdout
-            .init();
-        
-        info!("Summarize transcription backend started");
+            .with_writer(std::io::stderr)
+            .try_init();
 
-        info!(
-            "avx: {}, neon: {}, simd128: {}, f16c: {}",
-            candle::utils::with_avx(),
-            candle::utils::with_neon(),
-            candle::utils::with_simd128(),
-            candle::utils::with_f16c()
-        );
+        info!("Summarize transcription backend started");
         
         let (mut tx, rx) = bindings::wit_stream::new::<u8>();
 
         wit_bindgen::spawn_local(async move {
-            let model_path =
-                std::path::PathBuf::from("data/Qwen3-0.6B-Q4_K_M/Qwen3-0.6B-Q4_K_M.gguf");
-            let mut file = std::fs::File::open(&model_path).unwrap();
+            let model_path = resolve_data_path(MODEL_RELATIVE_PATH);
+            let mut file = std::fs::File::open(&model_path)
+                .unwrap_or_else(|e| panic!("LLM Model file should exist and be valid: {model_path:?}: {e}"));
             let start = std::time::Instant::now();
 
             info!("AI Model: Qwen3-0.6B-Q4_K_M.gguf");
             
             let cpu = true;
             let device = device(cpu).unwrap();
-            //let device = Device::new_cuda(0).unwrap();
 
+            info!("CPU Backend to run AI workload.");
+            
             let mut model = {
                 let model = gguf_file::Content::read(&mut file)
                     .map_err(|e| e.with_path(model_path))
@@ -74,11 +86,11 @@ impl Guest for Component {
             info!("AI Model: Qwen3-0.6B-Q4_K_M.gguf");
             info!("AI Model built");
             
-            let tokenizer_path = "data/Qwen3-0.6B-Q4_K_M/tokenizer.json";
-            //let tokenizer_path = "data/Qwen3-0.6B-Q4_K_M/Qwen3-0.6B-Q4_K_M.gguf";
-            //let tokenizer = Tokenizer::from_gguf_file(tokenizer_path).unwrap();
+            let tokenizer_path = resolve_data_path(TOKENIZER_RELATIVE_PATH);
 
-            let tokenizer = Tokenizer::from_file(tokenizer_path).unwrap();
+            let tokenizer = Tokenizer::from_file(&tokenizer_path)
+                .unwrap_or_else(|e| panic!("Tokenizer file should exist and be valid: {tokenizer_path:?}: {e}"));
+            
             let mut tos = TokenOutputStream::new(tokenizer);
 
             //let transcription = "[Music]Alright, hi Ben. How's it going, John?You know, I haven't talked to you in so long.And it was, but it's fairly like ages since I was last in a headlock by you.I know. Uh, well, or are you still in it?No, no, I definitely at the end of the last episode, right?";
@@ -112,11 +124,6 @@ impl Guest for Component {
                 "{}<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n",
                 system_prompt, user_prompt
             );
-
-            // let prompt_str = DEFAULT_PROMPT.to_string();
-
-            // let prompt_str =
-            //     format!("<|im_start|>user\n{prompt_str}<|im_end|>\n<|im_start|>assistant\n");
             
 
             let tokens = tos.tokenizer().encode(prompt_str, true).unwrap();
@@ -148,7 +155,6 @@ impl Guest for Component {
                 LogitsProcessor::from_sampling(seed, sampling)
             };
 
-            //let start_prompt_processing = std::time::Instant::now();
             let split_prompt = false;
 
             let mut next_token = if !split_prompt {
@@ -171,8 +177,6 @@ impl Guest for Component {
                 next_token
             };
 
-            //let prompt_dt = start_prompt_processing.elapsed();
-
             all_tokens.push(next_token);
 
             info!("Prompt processing started.");
@@ -186,7 +190,6 @@ impl Guest for Component {
 
             let eos_token = tos.tokenizer().token_to_id("<|im_end|>").unwrap();
 
-            //let start_post_prompt = std::time::Instant::now();
             let repeat_penalty: f32 = 1.5;
             let repeat_last_n: usize = 64;
 
@@ -213,7 +216,7 @@ impl Guest for Component {
                 all_tokens.push(next_token);
                 if let Some(t) = tos.next_token(next_token).unwrap() {
                     info!("{t}");
-                    //std::io::stdout().flush().unwrap();
+                    
                     tx.write_all(t.into_bytes()).await;
                 }
                 //sampled += 1;
@@ -314,13 +317,6 @@ impl TokenOutputStream {
         self.decode(&self.tokens)
     }
 
-    /// Retrieves the token ID for a given token string.
-    // pub fn get_token_id(&self, token_s: &str) -> Option<u32> {
-    //     let token_id = self.tokenizer.get_token_id(token_s);
-
-    //     token_id
-    // }
-
     /// Returns a reference to the underlying tokenizer.
     pub fn tokenizer(&self) -> &Tokenizer {
         &self.tokenizer
@@ -331,6 +327,20 @@ impl TokenOutputStream {
         self.tokens.clear();
         self.prev_index = 0;
         self.current_index = 0;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{resolve_data_path, MODEL_RELATIVE_PATH, TOKENIZER_RELATIVE_PATH};
+
+    #[test]
+    fn resolves_model_assets_from_testdata() {
+        let model_path = resolve_data_path(MODEL_RELATIVE_PATH);
+        let tokenizer_path = resolve_data_path(TOKENIZER_RELATIVE_PATH);
+
+        assert!(model_path.ends_with(MODEL_RELATIVE_PATH));
+        assert!(tokenizer_path.ends_with(TOKENIZER_RELATIVE_PATH));
     }
 }
 
