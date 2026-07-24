@@ -1,0 +1,18 @@
+[package]
+name = "summarizer"
+version = "0.0.0"
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { workspace = true, features = ["async-spawn", "inter-task-wakeup"] }
+candle-core = { version = "0.11.0", default-features = false }
+#candle-core = { path = "/home/b/me/WebAssembly/candle/candle-core", default-features = false }
+candle-nn = { version = "0.11.0", default-features = false }
+candle-transformers = { version = "0.11.0", default-features = false }
+gemm = { version = "*", features = ["wasm-simd128-enable"], default-features = false }
+tokenizers = { version = "0.23.1", default-features = false, features = ["unstable_wasm"] }
+tracing = { workspace = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

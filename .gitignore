@@ -2,3 +2,6 @@ testdata/ggml-tiny.bin
 testdata/jfk.wav
 testdata/output.wav
 target/
+testdata/Qwen3-0.6B-Q4_K_M/Qwen3-0.6B-Q4_K_M.gguf
+testdata/Qwen3-0.6B-Q4_K_M/tokenizer.json
+docs/*
