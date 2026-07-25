@@ -53,6 +53,9 @@
               width: 100%;
               display: block;
               padding-bottom: 5px;
+              display: list-item;
+                list-style-type: disc;
+                margin-left: 20px;
             }
             .sub-text {
                 color: #00c389;
@@ -992,13 +995,14 @@
                         showResult(`Complete`, false);
                         nextBtn.click();
                         outputph.innerHTML = "";
-
-                        let o_txt = mdtohtml(outputText.innerText);
+                        
+                        let o_txt = outputText.innerText;
+                        //o_txt = o_txt.replace(/<think>.*?<\/think>/g, '').trim();
                         
                         outputText.innerHTML = 
                           `<details name="summary" open>
                             <summary>&nbsp;</summary>
-                            <p>${o_txt.replace(/<think>.*?<\/think>/g, '').trim()}</p>
+                            <p>${mdtohtml(o_txt)}</p>
                               </details>`;
                         
                         addCopyButton('outputText');
@@ -1057,7 +1061,7 @@
                             stream: true,
                         });
                         
-                        atText.append(chunkText);
+                        atText.append(` ${chunkText}`);
                         
                         console.log(chunkText);
                     }

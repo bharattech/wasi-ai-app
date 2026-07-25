@@ -10,7 +10,7 @@ mod bindings {
 
 use bindings::exports::wasmcloud::wasi3_ai_app::producer::Guest;
 use wit_bindgen::StreamReader;
-use wit_bindgen::spawn;
+use wit_bindgen::spawn_local;
 use oxiwhisper::{TranscribeOptions, WhisperModel};
 use std::path::Path;
 use tracing::{debug, info};
@@ -27,13 +27,13 @@ impl Guest for Component {
         
         let (mut tx, rx) = bindings::wit_stream::new::<u8>();
 
-        spawn(async move {
+        spawn_local(async move {
 
             info!("Audio transcriber backend started");
             
             let model = WhisperModel::from_file(Path::new("data/ggml-tiny.bin")).unwrap();
             
-            let audio = oxiwhisper::audio::load_wav(Path::new("data/output.wav")).unwrap();
+            let audio = oxiwhisper::audio::load_wav(Path::new("data/podcast-rust-niko_1min.wav")).unwrap();
             
             info!("AI Model: ggml-tiny.bin");
             info!("Audio File as Input: output.wav");

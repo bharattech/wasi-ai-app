@@ -47,4 +47,8 @@
    
    $ kubectl get pod -n wasmcloud hostgroup-default-7596596c59-px56t -o jsonpath='{.spec.containers[0].image}'
 
+  ---
+  
+   $ ffmpeg -i podcast-rust-niko_2min.wav -t 60 -c copy podcast-rust-niko_1min.wav
+
 

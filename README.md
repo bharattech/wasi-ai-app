@@ -1,6 +1,7 @@
 # Wasi AI App
 
 A WasmCloud AI application that transcribes audio files using a ggml-tiny.bin model and summarizes the resulting text with a lightweight Qwen model, all orchestrated through a web UI. Built with Rust, WASI Components, and the WasmCloud.
+App uses a local LLM to generate meeting notes.
 
 # Components
 1. Transcriber : Generate transcription for the Audio file
@@ -9,7 +10,6 @@ A WasmCloud AI application that transcribes audio files using a ggml-tiny.bin mo
 
 
 ✨ 🚀 Start => 🎧 Transcriber => 📝 Summarizer => Done 🏁
-
 
 # Transcriber Component
 - Generate transcription for the Audio file

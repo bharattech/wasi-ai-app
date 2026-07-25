@@ -1,3 +1,4 @@
+testdata/*
 testdata/ggml-tiny.bin
 testdata/jfk.wav
 testdata/output.wav
