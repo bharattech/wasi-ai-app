@@ -33,7 +33,7 @@ impl Guest for Component {
             
             let model = WhisperModel::from_file(Path::new("data/ggml-tiny.bin")).unwrap();
             
-            let audio = oxiwhisper::audio::load_wav(Path::new("data/podcast-rust-niko_1min.wav")).unwrap();
+            let audio = oxiwhisper::audio::load_wav(Path::new("data/sample_audio.wav")).unwrap();
             
             info!("AI Model: ggml-tiny.bin");
             info!("Audio File as Input: output.wav");

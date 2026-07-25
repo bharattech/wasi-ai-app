@@ -36,10 +36,12 @@ App uses a local LLM to generate meeting notes.
 - testdata/Qwen3-0.6B-Q4_K_M/Qwen3-0.6B-Q4_K_M.gguf
 - testdata/Qwen3-0.6B-Q4_K_M/tokenizer.json
 - testdata/ggml-tiny.bin
-- testdata/output.wav
+- testdata/sample_audio.wav
+- testdata/user-prompt.txt
+- testdata/system-prompt.txt
 
 
-# Check the local deployment guilde 
+# Check the local k8s deployment guide 
 - deployment/readme.md
 - deployment/deployment.yaml
 -  [Deploy a Wasm Workload to Kubernetes](https://wasmcloud.com/docs/quickstart/deploy-a-webassembly-workload/)

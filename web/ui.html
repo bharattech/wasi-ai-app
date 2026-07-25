@@ -997,12 +997,13 @@
                         outputph.innerHTML = "";
                         
                         let o_txt = outputText.innerText;
+                        o_txt = mdtohtml(o_txt);
                         //o_txt = o_txt.replace(/<think>.*?<\/think>/g, '').trim();
                         
                         outputText.innerHTML = 
                           `<details name="summary" open>
                             <summary>&nbsp;</summary>
-                            <p>${mdtohtml(o_txt)}</p>
+                            <p>${o_txt}</p>
                               </details>`;
                         
                         addCopyButton('outputText');
@@ -1082,7 +1083,7 @@
                 } 
                 
             });
-
+            
             (function () {
                 let cur = 1;
                 const items = document.querySelectorAll(".stp-05__item");
