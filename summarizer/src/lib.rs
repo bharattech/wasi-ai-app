@@ -48,6 +48,14 @@ impl Guest for Component {
             .with_writer(std::io::stderr)
             .try_init();
 
+        info!(
+            "avx: {}, neon: {}, simd128: {}, f16c: {}",
+            candle::utils::with_avx(),
+            candle::utils::with_neon(),
+            candle::utils::with_simd128(),
+            candle::utils::with_f16c()
+        );
+        
         info!("Summarize transcription backend started");
 
         let (mut tx, rx) = bindings::wit_stream::new::<u8>();

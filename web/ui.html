@@ -57,6 +57,14 @@
                 list-style-type: disc;
                 margin-left: 20px;
             }
+            #outputText h1 {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+              color: #1a1a1a;
+              font-size: 1.05rem;
+              line-height: 1.5;
+              font-weight: normal;
+              text-shadow: unset;
+            }
             .sub-text {
                 color: #00c389;
             }
@@ -997,6 +1005,7 @@
                         outputph.innerHTML = "";
                         
                         let o_txt = outputText.innerText;
+                        o_txt = o_txt.split('</think>')[1];
                         o_txt = mdtohtml(o_txt);
                         //o_txt = o_txt.replace(/<think>.*?<\/think>/g, '').trim();
                         
@@ -1062,7 +1071,7 @@
                             stream: true,
                         });
                         
-                        atText.append(` ${chunkText}`);
+                        atText.append(chunkText);
                         
                         console.log(chunkText);
                     }
