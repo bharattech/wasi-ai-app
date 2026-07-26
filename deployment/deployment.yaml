@@ -32,19 +32,19 @@ spec:
           name: wasi3-ai-app
       components:
         - name: wasi3-ai-app
-          image: ghcr.io/bharattech/wasi3-ai-app-web:0.1.0
+          image: ghcr.io/bharattech/wasi-ai-app-web:0.2.0
           localResources:
             volumeMounts:
               - name: wasmcloud-data
                 mountPath: /data # where data is mounted inside component
-        - name: wasi3-ai-app-backend
-          image: ghcr.io/bharattech/wasi3-ai-app-backend:0.1.0
+        - name: wasi-ai-app-transcriber
+          image: ghcr.io/bharattech/wasi-ai-app-transcriber:0.2.0
           localResources:
             volumeMounts:
               - name: wasmcloud-data
                 mountPath: /data # where data is mounted inside component                
-        - name: wasi3-ai-app-summarizer
-          image: ghcr.io/bharattech/wasi3-ai-app-summarizer:0.1.0
+        - name: wasi-ai-app-summarizer
+          image: ghcr.io/bharattech/wasi-ai-app-summarizer:0.2.0
           localResources:
             volumeMounts:
               - name: wasmcloud-data
@@ -56,11 +56,3 @@ spec:
             - handler
           config:
             host: localhost
-        - namespace: wasmcloud
-          package: wasi3-ai-app
-          interfaces:
-            - summarizer
-        - namespace: wasmcloud
-          package: wasi3-ai-app
-          interfaces:
-            - producer

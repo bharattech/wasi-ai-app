@@ -1,7 +1,5 @@
 # steps for deploying wasi-ai-app in Kubernetes
 
- 
-
    $  kubectl delete workloaddeployment wasi3-ai-app
    $  kubectl delete service wasi3-ai-app
    $  k3d cluster delete wasmcloud
@@ -16,7 +14,7 @@
    
    $ kubectl rollout status deploy -l app.kubernetes.io/instance=wasmcloud -n wasmcloud
    
-   $ kubectl apply -f /deployment/deployment.yaml
+   $ kubectl apply -f /home/b/me/WebAssembly/wasmCloud/p3/wasi-ai-app/deployment/deployment.yaml
    
    $ kubectl get workloaddeployments
 
@@ -24,7 +22,7 @@
 
    $ curl -v localhost
    
-   $ kubectl logs -n wasmcloud hostgroup-default-5d4f7ff59-5bt7m
+   $ kubectl logs -n wasmcloud hostgroup-default-5d4f7ff59-45hns
 
    $ kubectl describe pod -n wasmcloud hostgroup-default-7596596c59-px56t | grep -A5 "Args:"
    $ kubectl get hosts -n wasmcloud
