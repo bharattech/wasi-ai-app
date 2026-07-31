@@ -27,7 +27,7 @@
    $ kubectl describe pod -n wasmcloud hostgroup-default-7596596c59-px56t | grep -A5 "Args:"
    $ kubectl get hosts -n wasmcloud
    
-   $ kubectl describe host -n wasmcloud materialistic-achieve-5365
+   $ kubectl describe host -n wasmcloud dangerous-meal-6408
 
    ---make required data/model files into /mnt/data from /testdata
 

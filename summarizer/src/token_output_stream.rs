@@ -87,7 +87,7 @@ impl TokenOutputStream {
     }
 }
 
-pub fn device(cpu: bool) -> Result<Device> {
+pub async fn device(cpu: bool) -> Result<Device> {
     if cpu {
         Ok(Device::Cpu)
     } else if cuda_is_available() {

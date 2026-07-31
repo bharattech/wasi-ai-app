@@ -105,7 +105,7 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 [[package]]
 name = "candle-core"
 version = "0.11.0"
-source = "git+https://github.com/bharattech/candle?branch=candle-core-enable-simd128-on-wasm32-wasip2#54f18c4fde4b65246065657a5ae5a9147fc00d64"
+source = "git+https://github.com/bharattech/candle?branch=candle-core-enable-simd128-on-wasm32-wasip2#4f70ad0d9566f1b9f8ec356568761843d07aa90d"
 dependencies = [
  "byteorder",
  "float8",

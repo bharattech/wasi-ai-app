@@ -9,7 +9,6 @@ crate-type = ["cdylib"]
 [dependencies]
 wit-bindgen = { workspace = true, features = ["async-spawn", "inter-task-wakeup"] }
 #candle-core = { version = "0.11.0", default-features = false }
-#candle-core = { path = "/home/b/me/rust/ai/candle/candle-core", default-features = false }
 candle-core = { git = "https://github.com/bharattech/candle", branch = "candle-core-enable-simd128-on-wasm32-wasip2", package = "candle-core", default-features = false }
 candle-nn = { version = "0.11.0", default-features = false }
 candle-transformers = { version = "0.11.0", default-features = false }
